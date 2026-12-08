@@ -24,6 +24,30 @@
           "value": "从二次项开始，仅凭次数模 4 即可确定第七次复合迭代相应系数模 8 的余数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first block at n = 2, 3, 4, 5 is 7, 1, 3, 5. The lower bound 1 < n excludes n = 0 and 1 and ensures that natural subtraction by 2 agrees with the source indexing.",
+        "correspondence": {
+          "conclusion": "The integer coefficient of the seventh iterate minus the specified residue is divisible by 8.",
+          "correspondence": "X is the identity for formal substitution. The iterate recursion substitutes A on the right, and the product of the fourth and fifth iterates is ordinary series multiplication. The (n − 2) mod 4 index selects the same phase as the OEIS block.",
+          "definitions": "OEIS %F gives the ordinary generating series with zero constant coefficient, compositional iterates and equation (1.a).",
+          "hypotheses": "Quantify over every A : PowerSeries ℤ with constantCoeff A = 0 and the fixed-point equation as written, then over every n : ℕ with 1 < n.",
+          "reviewer": "site-review-VoK6bASl1pbUVyU8rCWAbyipg6fw9rZBRXgxMoqDPaY",
+          "scope": "The target covers the full seventh clause, verified in Goyal's Corollary 3.2. Each other iterate clause concerns a different assertion.",
+          "source_statement": "The seventh conjecture of OEIS A396798 asks for [x^n] A^7(x) ≡ 7, 1, 3, 5 cyclically modulo 8 for n > 1."
+        },
+        "dependencies": "The target uses Mathlib.RingTheory.PowerSeries.Substitution. Zero constant coefficient makes substitution valid. The separate Lean proof applies the pinned seventh-iterate theorem and uses its recurrence dependencies to identify the fixed point.",
+        "domains": "A is an ordinary formal power series over ℤ; k and n range over ℕ, with every n ≥ 2 used in the conclusion.",
+        "evidence": {
+          "audit_sha256": "e4803afed3f23866303aeb06137a213afb7021a9925d3bcc1ae51461bf2d9405",
+          "owner_pull_request": 1,
+          "proposal_sha256": "44e5add3797d18ee05685e5f329298b5a1fa4d8fd70940359e3f1e89642308b8"
+        },
+        "nonvacuity": "Goyal's Lemma 4.1 supplies existence and uniqueness. The checked Lean adapter exhibits the stabilized series obtained from zero and proves uniqueness among zero-constant integer series by degree-wise contraction. The unit linear coefficient follows from the product starting in degree two.",
+        "preparer": "site-publication-05dd9e4741ac0b2f9ce6f827301ea79b0d59962b",
+        "reviewer": "site-review-VoK6bASl1pbUVyU8rCWAbyipg6fw9rZBRXgxMoqDPaY",
+        "source_sha256": "923235c8004e477c0f160c8dd074675148b880d2b1c56ba51f801e1265fcebf0",
+        "target_digest": "f6bce61c5cf10cad55186ef8556f3ce220d8abe79017c145f97f186fe0020d31"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "05dd9e4741ac0b2f9ce6f827301ea79b0d59962b",
         "sha256": "923235c8004e477c0f160c8dd074675148b880d2b1c56ba51f801e1265fcebf0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f6bce61c5cf10cad55186ef8556f3ce220d8abe79017c145f97f186fe0020d31"
     }
   }
