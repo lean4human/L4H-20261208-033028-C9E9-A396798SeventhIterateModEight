@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A\\in\\mathbb Z[[x]]$ have zero constant coefficient and satisfy\n$$\nA=x+A^{\\circ4}A^{\\circ5}.\n$$",
+      "id": "series-and-fixed-point",
+      "lean_fragment": "∀ (A : PowerSeries ℤ), constantCoeff A = 0 →\n    A = X + a396798Iterate A 4 * a396798Iterate A 5 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $A^{\\circ0}=x$ and $A^{\\circ(k+1)}=A^{\\circ k}\\circ A$ for formal composition. The product on the right is ordinary multiplication of formal power series.",
+      "id": "compositional-iteration",
+      "lean_fragment": "noncomputable def a396798Iterate (A : PowerSeries ℤ) : ℕ → PowerSeries ℤ\n  | 0 => X\n  | k + 1 => (a396798Iterate A k).subst A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every integer $n\\ge 2$, the residue of $[x^n]A^{\\circ7}$ modulo $8$ is $7,1,3,5$ according as $(n-2)\\bmod 4$ is $0,1,2,3$, respectively.",
+      "id": "seventh-residue-block",
+      "lean_fragment": "∀ n : ℕ, 1 < n →\n      (8 : ℤ) ∣ coeff n (a396798Iterate A 7) -\n        (if (n - 2) % 4 = 0 then 7\n         else if (n - 2) % 4 = 1 then 1\n         else if (n - 2) % 4 = 2 then 3 else 5)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-05dd9e4741ac0b2f9ce6f827301ea79b0d59962b",
+  "reading": {
+    "en": {
+      "contribution": "This target specifies the complete period of the seventh iterate from degree two onwards, with the recurrence and ordinary multiplication made explicit.",
+      "credit": "Paul D. Hanna proposed the seventh clause in OEIS A396798 (June 2026). Dev D. Goyal's October 2026 paper gives the written proof in Corollary 3.2 and §4.4 and documents the AI-assisted Lean formalization it accompanied. The portal proof uses TrureTuring's result at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+      "motivation": "The fixed-point equation describes an integer series whose composition iterates have structured coefficient residues modulo eight.",
+      "statement": "Let $A\\in\\mathbb Z[[x]]$ have zero constant coefficient and satisfy\n$$\nA=x+A^{\\circ4}A^{\\circ5}.\n$$\nWrite $A^{\\circ0}=x$ and $A^{\\circ(k+1)}=A^{\\circ k}\\circ A$ for formal composition. The product on the right is ordinary multiplication of formal power series.\n\nShow that for every integer $n\\ge 2$, the residue of $[x^n]A^{\\circ7}$ modulo $8$ is $7,1,3,5$ according as $(n-2)\\bmod 4$ is $0,1,2,3$, respectively.",
+      "title": "OEIS A396798: The seventh compositional iterate modulo 8"
+    },
+    "zh": {
+      "contribution": "目标写明级数的定义方程和其中的普通乘法，并覆盖第七次复合迭代从二次项起的完整余数周期。",
+      "credit": "Paul D. Hanna 于 2026 年 6 月在 OEIS A396798 提出第七条猜想。Dev D. Goyal 的 2026 年 10 月论文在推论 3.2 和第 4.4 节给出书面证明，并记载配套的 AI 辅助 Lean 形式化。本站证明调用 TrureTuring 固定提交 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f 中的对应定理。",
+      "motivation": "这个自指方程确定一个整数幂级数，其复合迭代的系数模八呈现周期。",
+      "statement": "设 $A\\in\\mathbb Z[[x]]$ 的常数项为零，并满足\n$$\nA=x+A^{\\circ4}A^{\\circ5}.\n$$\n设 $A^{\\circ0}=x$，$A^{\\circ(k+1)}=A^{\\circ k}\\circ A$，其中 $\\circ$ 表示形式复合。等式右侧的乘积是形式幂级数的普通乘法。\n\n证明对每个整数 $n\\ge 2$，当 $(n-2)\\bmod 4$ 分别为 $0,1,2,3$ 时，$[x^n]A^{\\circ7}$ 模 $8$ 的余数分别为 $7,1,3,5$。",
+      "title": "OEIS A396798 第七次复合迭代的模 8 余数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-033028-C9E9-A396798SeventhIterateModEight",
+  "review_scope": {
+    "boundary_cases": "The first block at n = 2, 3, 4, 5 is 7, 1, 3, 5. The lower bound 1 < n excludes n = 0 and 1 and ensures that natural subtraction by 2 agrees with the source indexing.",
+    "correspondence": {
+      "conclusion": "The integer coefficient of the seventh iterate minus the specified residue is divisible by 8.",
+      "correspondence": "X is the identity for formal substitution. The iterate recursion substitutes A on the right, and the product of the fourth and fifth iterates is ordinary series multiplication. The (n − 2) mod 4 index selects the same phase as the OEIS block.",
+      "definitions": "OEIS %F gives the ordinary generating series with zero constant coefficient, compositional iterates and equation (1.a).",
+      "hypotheses": "Quantify over every A : PowerSeries ℤ with constantCoeff A = 0 and the fixed-point equation as written, then over every n : ℕ with 1 < n.",
+      "reviewer": "site-review-VoK6bASl1pbUVyU8rCWAbyipg6fw9rZBRXgxMoqDPaY",
+      "scope": "The target covers the full seventh clause, verified in Goyal's Corollary 3.2. Each other iterate clause concerns a different assertion.",
+      "source_statement": "The seventh conjecture of OEIS A396798 asks for [x^n] A^7(x) ≡ 7, 1, 3, 5 cyclically modulo 8 for n > 1."
+    },
+    "dependencies": "The target uses Mathlib.RingTheory.PowerSeries.Substitution. Zero constant coefficient makes substitution valid. The separate Lean proof applies the pinned seventh-iterate theorem and uses its recurrence dependencies to identify the fixed point.",
+    "domains": "A is an ordinary formal power series over ℤ; k and n range over ℕ, with every n ≥ 2 used in the conclusion.",
+    "nonvacuity": "Goyal's Lemma 4.1 supplies existence and uniqueness. The checked Lean adapter exhibits the stabilized series obtained from zero and proves uniqueness among zero-constant integer series by degree-wise contraction. The unit linear coefficient follows from the product starting in degree two.",
+    "preparer": "site-publication-05dd9e4741ac0b2f9ce6f827301ea79b0d59962b",
+    "reviewer": "site-review-VoK6bASl1pbUVyU8rCWAbyipg6fw9rZBRXgxMoqDPaY",
+    "source_sha256": "923235c8004e477c0f160c8dd074675148b880d2b1c56ba51f801e1265fcebf0",
+    "target_digest": "f6bce61c5cf10cad55186ef8556f3ce220d8abe79017c145f97f186fe0020d31"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A396798, %C line beginning “Conjecture: [x^n] A^7(x)”, %F introduction and formula (1.a), and %A (June 16, 2026).",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A396798 in June 2026. Dev D. Goyal’s October 2026 paper proves this statement in Corollary 3.2 and documents the accompanying Lean formalization directed by Goyal. The TrureTuring team proves the same seventh-iterate congruence in its Lean result at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f using the third and fourth iterates and an ordinary convolution modulo 8.",
+    "revision": "05dd9e4741ac0b2f9ce6f827301ea79b0d59962b",
+    "sha256": "923235c8004e477c0f160c8dd074675148b880d2b1c56ba51f801e1265fcebf0"
+  },
+  "source_digest": "923235c8004e477c0f160c8dd074675148b880d2b1c56ba51f801e1265fcebf0",
+  "sources": {
+    "README.md": {
+      "sha256": "923235c8004e477c0f160c8dd074675148b880d2b1c56ba51f801e1265fcebf0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\n\nopen PowerSeries\n\n/-- Compositional iteration with the identity series at step zero. -/\nnoncomputable def a396798Iterate (A : PowerSeries ℤ) : ℕ → PowerSeries ℤ\n  | 0 => X\n  | k + 1 => (a396798Iterate A k).subst A\n\n/-- Hanna's seventh-iterate conjecture in OEIS A396798. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (A : PowerSeries ℤ), constantCoeff A = 0 →\n    A = X + a396798Iterate A 4 * a396798Iterate A 5 →\n    ∀ n : ℕ, 1 < n →\n      (8 : ℤ) ∣ coeff n (a396798Iterate A 7) -\n        (if (n - 2) % 4 = 0 then 7\n         else if (n - 2) % 4 = 1 then 1\n         else if (n - 2) % 4 = 2 then 3 else 5)\n",
+    "state": "preparing",
+    "target_digest": "f6bce61c5cf10cad55186ef8556f3ce220d8abe79017c145f97f186fe0020d31"
+  },
+  "target_id": "proposition"
+}
