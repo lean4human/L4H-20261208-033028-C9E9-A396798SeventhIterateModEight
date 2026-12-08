@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-033028-C9E9-A396798SeventhIterateModEight",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A\\in\\mathbb Z[[x]]$ have zero constant coefficient and satisfy\n$$\nA=x+A^{\\circ4}A^{\\circ5}.\n$$\nWrite $A^{\\circ0}=x$ and $A^{\\circ(k+1)}=A^{\\circ k}\\circ A$ for formal composition. The product on the right is ordinary multiplication of formal power series.\n\nShow that for every integer $n\\ge 2$, the residue of $[x^n]A^{\\circ7}$ modulo $8$ is $7,1,3,5$ according as $(n-2)\\bmod 4$ is $0,1,2,3$, respectively.",
+          "title": "OEIS A396798: The seventh compositional iterate modulo 8",
+          "value": "The period gives the residue of every coefficient of the seventh compositional iterate from degree two using only its degree modulo four."
+        },
+        "zh": {
+          "statement": "设 $A\\in\\mathbb Z[[x]]$ 的常数项为零，并满足\n$$\nA=x+A^{\\circ4}A^{\\circ5}.\n$$\n设 $A^{\\circ0}=x$，$A^{\\circ(k+1)}=A^{\\circ k}\\circ A$，其中 $\\circ$ 表示形式复合。等式右侧的乘积是形式幂级数的普通乘法。\n\n证明对每个整数 $n\\ge 2$，当 $(n-2)\\bmod 4$ 分别为 $0,1,2,3$ 时，$[x^n]A^{\\circ7}$ 模 $8$ 的余数分别为 $7,1,3,5$。",
+          "title": "OEIS A396798 第七次复合迭代的模 8 余数",
+          "value": "从二次项开始，仅凭次数模 4 即可确定第七次复合迭代相应系数模 8 的余数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A396798, %C line beginning “Conjecture: [x^n] A^7(x)”, %F introduction and formula (1.a), and %A (June 16, 2026).",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A396798 in June 2026. Dev D. Goyal’s October 2026 paper proves this statement in Corollary 3.2 and documents the accompanying Lean formalization directed by Goyal. The TrureTuring team proves the same seventh-iterate congruence in its Lean result at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f using the third and fourth iterates and an ordinary convolution modulo 8.",
+        "revision": "05dd9e4741ac0b2f9ce6f827301ea79b0d59962b",
+        "sha256": "923235c8004e477c0f160c8dd074675148b880d2b1c56ba51f801e1265fcebf0"
+      },
+      "state": "preparing",
+      "target_digest": "f6bce61c5cf10cad55186ef8556f3ce220d8abe79017c145f97f186fe0020d31"
+    }
+  }
 }
